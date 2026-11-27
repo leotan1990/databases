@@ -5,6 +5,8 @@ import sys
 
 
 LEGAL_PAGES = [
+    *(Path("AppStore/THMovoCut") / f"{kind}_{language}.html"
+      for kind in ("privacy", "terms", "support") for language in ("zh-CN", "en")),
     *sorted(Path("AppStore/THPhotoCleanup").glob("*.html")),
     Path("AppStore/privacy_en.html"),
     Path("AppStore/privacy_zh-CN.html"),
