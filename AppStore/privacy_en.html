@@ -13,87 +13,73 @@
         </div>
 
         <h1>DBKit Privacy Policy</h1>
-        <p class="subtitle">We value your privacy</p>
-        <p class="last-updated">Last Updated: May 19, 2026</p>
+        <p class="subtitle">How DBKit handles your database information</p>
+        <p class="last-updated">Last Updated: November 28, 2026</p>
 
         <h2>Overview</h2>
-        <p>DBKit (the "App") is a native iOS database client tool designed for developers and database administrators. This Privacy Policy explains how we handle your information.</p>
-
+        <p>DBKit (the "App") is a database client for iPhone and iPad. It opens local SQLite files and connects to MySQL and PostgreSQL servers that you specify. This policy describes local storage, database communication, and actions you choose to take.</p>
         <div class="highlight">
-            <p><strong>Core Principle:</strong> The App does not collect, store, or transmit any personally identifiable information or user data to any server. All data remains on your device locally.</p>
+            <p><strong>Core principle:</strong> The developer does not collect your database contents or operate a relay for your database connections. Local SQLite files can be used offline. Remote connections send authentication information, SQL statements, and related traffic between your device and the database server you specify.</p>
         </div>
 
-        <h2>1. Information Collection</h2>
-        <p>The App <strong>does not collect</strong> any of the following:</p>
+        <h2>1. Information Stored on Your Device</h2>
+        <h3>1.1 Connection Settings and Passwords</h3>
+        <p>Connection settings, including host addresses, ports, usernames, database names and types, are stored locally in the app's preferences. Database connection passwords are stored separately using iOS Keychain services. When you connect, the App uses the credentials to authenticate with the server you selected.</p>
+        <p>Keychain protects stored credentials using iOS security mechanisms. It does not mean that SQL text, exported files, or all other app data are stored in Keychain, and it does not guarantee that every network connection is encrypted.</p>
+
+        <h3>1.2 Files, Saved Queries, and Preferences</h3>
+        <p>The App accesses SQLite files you select and stores app preferences and named SQL snippets locally. Saved snippets remain available until you delete them. File access and any device backup or recovery behavior also depend on iOS and the file location you choose.</p>
+
+        <h3>1.3 Execution History</h3>
+        <p>The App automatically keeps up to 500 recent execution-history entries across your connections. Entries include the SQL text, connection identifier, time, duration, row and column counts, affected-row count, and any error message. History is stored in local app preferences and persists after the App closes. SQL and error messages may contain sensitive information you entered or received from a database.</p>
+        <p>You can delete individual history entries or clear history in the App. History entries do not store the complete result table, but results may remain in files if you export them.</p>
+
+        <h3>1.4 Free Usage and Subscription State</h3>
+        <p>The App stores a local daily execution counter and subscription-related state to apply free usage limits and Pro access. This counter is used on your device; the App does not send it to a developer-operated analytics service.</p>
+
+        <h2>2. Database Connections and Network Communication</h2>
+        <p>For remote MySQL and PostgreSQL connections, your device communicates with the database endpoint you enter. Authentication information and queries are sent as needed by the database protocol, and results or errors are returned to the App. These operations require network access.</p>
+        <p>DBKit does not route database traffic through a developer-operated intermediary. The selected database server, its operator, and your network environment control their own handling of this traffic. Connection security depends on the supported database protocol and configuration; this policy does not promise encryption for every connection.</p>
+
+        <h2>3. Exports, Imports, and Sharing</h2>
+        <p>You can export query results to files and choose where to save or share them using system interfaces. If you select another app, a cloud file provider, or a sharing destination, the exported data is provided to that destination at your direction. Its storage, retention, and sharing are governed by that service.</p>
+        <p>When you import a SQL or CSV file into a remote database, the resulting statements and data are sent to the database you selected. Clearing history in DBKit does not delete files you exported or information already sent to a database or sharing destination.</p>
+
+        <h2>4. Purchases and Other Services</h2>
+        <p>Pro purchases and subscription management use Apple's StoreKit and App Store services. Apple processes purchases under its own terms and privacy policy, and provides the App with product and entitlement information. The developer does not receive your payment card details through DBKit.</p>
+        <p>The App does not include advertising or third-party analytics SDKs to collect your database contents. Optional diagnostics supplied through Apple services, and information you voluntarily post to a support channel, are separate from the App's database communication.</p>
+
+        <h3>4.1 Feedback You Choose to Send</h3>
+        <p>If you use the in-app feedback form, the App sends the feedback text you enter and, only if you provide it, your email address to the developer using Apple's CloudKit service. Feedback text is required; an email address is optional and is used to reply to you. This information is used to review, handle, and respond to your feedback.</p>
+        <p>Sending feedback requires an available iCloud account. CloudKit also maintains record metadata, such as the creation time and a container-specific creator identifier. The App does not automatically fill in your Apple account email address. Apple operates CloudKit under its own terms and privacy policy; the developer can review submitted feedback through CloudKit's developer tools.</p>
+        <p>The feedback feature does not automatically attach database contents, SQL statements, query history, query results, connection details, passwords, or diagnostic logs. Please do not include credentials or sensitive data in the text you choose to send. Nothing is submitted from this form until you tap the send button.</p>
+        <p>Feedback, the optional email address, and its record metadata are stored together in CloudKit. Records are retained until the developer removes them. To withdraw permission to use a submission or ask for its deletion, send a request through Settings → User Feedback or use the support contact below. Give the approximate submission date and enough non-sensitive context to locate it. You can include an email address if you want a reply. The developer can remove identifiable feedback records on request, subject to any applicable retention obligations. Deleting the app does not remove feedback you have already sent.</p>
+
+        <h2>5. Your Controls</h2>
         <ul>
-            <li>Personally identifiable information (name, email, phone, etc.)</li>
-            <li>Device identifiers (IDFA, IDFV, etc.)</li>
-            <li>Location information</li>
-            <li>Usage statistics or analytics data</li>
-            <li>Crash reports or diagnostic data</li>
+            <li>Choose which database server to connect to and which statements to execute.</li>
+            <li>Delete connection configurations and their associated saved passwords.</li>
+            <li>Delete individual execution-history entries, clear history, or remove saved SQL snippets.</li>
+            <li>Choose whether to export results and which file provider, app, or recipient receives them.</li>
+            <li>Manage Pro subscriptions through your Apple account.</li>
+            <li>Choose whether to send feedback or include an email address. To withdraw or delete previously submitted feedback, use the request process in section 4.1.</li>
         </ul>
-
-        <h2>2. Database Connection Information</h2>
-        <h3>2.1 Local Storage</h3>
-        <p>Database connection configurations you create (including host address, port, username, database type, etc.) are stored locally in UserDefaults on your device.</p>
-
-        <h3>2.2 Password Security</h3>
-        <p>Database connection passwords are encrypted and stored using iOS <strong>Keychain</strong> services with hardware-level encryption. Passwords:</p>
-        <ul>
-            <li>Are never stored in plain text</li>
-            <li>Are only accessible on this device</li>
-            <li>Are not synced to iCloud</li>
-            <li>Are never transmitted to any server</li>
-        </ul>
-
-        <h3>2.3 Data Transmission</h3>
-        <p>When you connect to a database, all communication is:</p>
-        <ul>
-            <li><strong>Peer-to-peer:</strong> Your device connects directly to your specified database server</li>
-            <li><strong>No intermediary servers:</strong> Data does not pass through any third-party servers</li>
-            <li><strong>User-controlled:</strong> You decide which database to connect to and what operations to perform</li>
-        </ul>
-
-        <h2>3. Database Query Data</h2>
-        <p>SQL queries you execute and their results:</p>
-        <ul>
-            <li>Are displayed only within the app</li>
-            <li>Are not logged or saved (unless you actively save them to local device storage)</li>
-            <li>Are not uploaded to any server</li>
-            <li>Are automatically cleared when the app is closed</li>
-        </ul>
-
-        <h2>4. Third-Party Services</h2>
-        <p>The App <strong>does not integrate</strong> any of the following third-party services:</p>
-        <ul>
-            <li>Analytics services (e.g., Google Analytics, Firebase Analytics)</li>
-            <li>Advertising networks</li>
-            <li>Social media SDKs</li>
-            <li>Tracking or monitoring tools</li>
-            <li>Cloud storage services</li>
-        </ul>
-
-        <h2>5. Data Sharing</h2>
-        <p>The App <strong>does not share</strong> your data with any third parties because we do not collect any data in the first place.</p>
+        <p>The developer does not hold a server-side copy of your database contents to retrieve or erase. For data already sent to a database or external destination, use the controls provided by its operator.</p>
 
         <h2>6. Data Security</h2>
-        <p>While we do not collect data, we take the following measures to protect your data on your device:</p>
-        <ul>
-            <li>Use iOS Keychain to encrypt sensitive information</li>
-            <li>Require user confirmation for write operations (INSERT/UPDATE/DELETE/DROP)</li>
-            <li>Do not log sensitive information</li>
-        </ul>
+        <p>DBKit uses iOS Keychain for saved connection passwords and local app storage for settings, snippets, and history. Device security, database permissions, network configuration, and the sensitivity of your SQL and exports affect the protection of your information. No storage or transmission method provides an absolute security guarantee.</p>
 
         <h2>7. Children's Privacy</h2>
-        <p>The App is not directed at children under 13 and does not knowingly collect personal information from children.</p>
+        <p>DBKit is designed for database users and developers. The developer does not knowingly collect personal information from children through the App.</p>
 
-        <h2>8. Changes to This Privacy Policy</h2>
-        <p>We may update this Privacy Policy from time to time. Any changes will be communicated through app update notes. Continued use of the App constitutes acceptance of the updated Privacy Policy.</p>
+        <h2>8. Changes to This Policy</h2>
+        <p>We may update this policy when the App's behavior changes. The date above identifies the latest revision included with this version of the App.</p>
 
         <div class="contact">
             <h2>9. Contact Us</h2>
-            <p>If you have any questions or suggestions about this Privacy Policy, please contact us:</p>
-            <p><strong>GitHub Issues:</strong> <a href="https://github.com/leotan1990/databases/issues" target="_blank">https://github.com/leotan1990/databases/issues</a></p>
+            <p>You can also use the in-app feedback form to contact the developer, including to ask about a feedback submission. If you want a reply, provide an email address. To help identify a previous submission, you may provide its approximate date; do not include database credentials or sensitive data.</p>
+            <p>For questions about this policy, contact us through GitHub Issues. Issues may be public, so omit database credentials, private query text, and personal data.</p>
+            <p><strong>GitHub Issues:</strong> <a href="https://github.com/leotan1990/databases/issues" target="_blank" rel="noopener noreferrer">https://github.com/leotan1990/databases/issues</a></p>
         </div>
     </div>
 </body>
